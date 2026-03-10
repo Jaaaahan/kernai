@@ -1,0 +1,12 @@
+pref-title = kernai Settings
+pref-datalab-title = OCR Configurations
+pref-datalabModeLocal = Local Marker Server
+pref-datalabModeCloud = Cloud (DataLab.to)
+pref-datalabForceOcr = Force OCR (recommended for scanned PDFs)
+pref-help = { $name } Build { $version } { $time }
+pref-models-title = AI Model Configurations
+pref-models-add = Add Configuration
+pref-models-edit = Edit
+pref-models-delete = Delete
+pref-models-set-default = Set as Default
+pref-models-empty = No model configurations. Click "Add Configuration" to create one.

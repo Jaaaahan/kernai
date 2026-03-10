@@ -1,0 +1,64 @@
+{
+  "name": "kern",
+  "type": "module",
+  "version": "1.5.5",
+  "description": "kern - Intelligent Research Assistant for Zotero",
+  "config": {
+    "addonName": "kern",
+    "addonID": "kern@zotero.org",
+    "addonRef": "kern",
+    "addonInstance": "Kern",
+    "prefsPrefix": "extensions.zotero.kern"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dralkh/seerai.git"
+  },
+  "author": "dralkh",
+  "bugs": {
+    "url": "https://github.com/dralkh/seerai/issues"
+  },
+  "homepage": "https://github.com/dralkh/seerai",
+  "license": "MIT",
+  "scripts": {
+    "start": "zotero-plugin serve",
+    "build": "zotero-plugin build && tsc --noEmit && cp .scaffold/build/*.xpi . && cd mcp-server && npm run bundle && cp dist/kern-mcp.cjs .. && cp dist/kern-mcp.cjs ../.scaffold/build/",
+    "lint:check": "prettier --check . && eslint .",
+    "lint:fix": "prettier --write . && eslint . --fix",
+    "release": "zotero-plugin release",
+    "test": "zotero-plugin test",
+    "update-deps": "npm update --save"
+  },
+  "dependencies": {
+    "zod": "^4.3.2",
+    "zotero-plugin-toolkit": "^5.1.0-beta.13"
+  },
+  "devDependencies": {
+    "@types/chai": "^5.2.2",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^24.10.0",
+    "@zotero-plugin/eslint-config": "^0.6.7",
+    "chai": "^6.2.1",
+    "eslint": "^9.39.1",
+    "mocha": "^11.7.5",
+    "prettier": "^3.6.2",
+    "typescript": "^5.9.3",
+    "zotero-plugin-scaffold": "^0.8.1",
+    "zotero-types": "^4.1.0-beta.8"
+  },
+  "prettier": {
+    "printWidth": 80,
+    "tabWidth": 2,
+    "endOfLine": "lf",
+    "overrides": [
+      {
+        "files": [
+          "*.xhtml"
+        ],
+        "options": {
+          "htmlWhitespaceSensitivity": "css"
+        }
+      }
+    ]
+  }
+}
